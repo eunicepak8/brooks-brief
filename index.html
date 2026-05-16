@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brooks Running – Let's Run There #FunRunEdition</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #5B8FFF;
+    --navy: #0D1B2A;
+    --lime: #C8F000;
+    --white: #FFFFFF;
+    --off: #F5F5F2;
+    --mid: #CCCAC2;
+    --text: #1a1a1a;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #D0D0CC;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 980px;
+    background: var(--white);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 32px 44px 28px;
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 10px;
+  }
+
+  .campaign-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+  }
+
+  .campaign-title .lime { color: var(--lime); }
+
+  .campaign-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .tagline {
+    font-size: 12.5px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.7);
+    margin-top: 13px;
+    line-height: 1.65;
+    max-width: 520px;
+  }
+
+  .header-right {
+    text-align: right;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .candidate-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .candidate-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.3px;
+    margin-top: 7px;
+    line-height: 1.9;
+  }
+
+  .candidate-meta a {
+    color: var(--lime);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* STRIPE */
+  .stripe { height: 5px; background: var(--lime); }
+
+  /* INSIGHT BAND */
+  .insight {
+    background: #1C3F8A;
+    padding: 16px 44px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .insight-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lime);
+    white-space: nowrap;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .insight-divider {
+    width: 1px;
+    min-height: 36px;
+    background: rgba(255,255,255,0.3);
+    flex-shrink: 0;
+  }
+
+  .insight-text {
+    font-size: 12px;
+    color: #ffffff;
+    line-height: 1.68;
+  }
+
+  .insight-text strong {
+    color: var(--lime);
+    font-weight: 700;
+  }
+
+  /* STRATEGY ROW */
+  .strategy {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--mid);
+  }
+
+  .s-col {
+    padding: 22px 26px;
+    border-right: 1px solid var(--mid);
+  }
+
+  .s-col:last-child { border-right: none; }
+
+  .s-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #2255CC;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--lime);
+    display: inline-block;
+  }
+
+  .s-col h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .s-col p {
+    font-size: 11.5px;
+    line-height: 1.68;
+    color: var(--text);
+  }
+
+  .s-col p + p { margin-top: 7px; }
+
+  /* ACTIVATION */
+  .activation {
+    background: var(--off);
+    padding: 22px 44px;
+    border-bottom: 1px solid var(--mid);
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #2255CC;
+    margin-bottom: 14px;
+  }
+
+  .act-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 13px;
+  }
+
+  .act-card {
+    background: var(--white);
+    border: 1px solid var(--mid);
+    padding: 15px 17px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .act-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--lime);
+  }
+
+  .act-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--mid);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .act-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    line-height: 1.1;
+  }
+
+  .act-role {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #2255CC;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .act-desc {
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  /* PRODUCTION */
+  .production {
+    background: var(--navy);
+    padding: 22px 44px;
+  }
+
+  .production .section-label {
+    color: var(--lime);
+    margin-bottom: 14px;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .prod-col {
+    padding: 0 16px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .prod-col:first-child { padding-left: 0; }
+  .prod-col:last-child { border-right: none; }
+
+  .prod-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .prod-col ul { list-style: none; }
+
+  .prod-col ul li {
+    font-size: 11px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.8;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    padding: 20px 44px;
+    background: var(--off);
+    border-top: 1px solid var(--mid);
+  }
+
+  .tl-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    position: relative;
+    margin-top: 14px;
+  }
+
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    top: 11px; left: 4px; right: 4px;
+    height: 2px;
+    background: var(--mid);
+  }
+
+  .tl-item {
+    position: relative;
+    padding-top: 26px;
+    padding-right: 10px;
+  }
+
+  .tl-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2255CC;
+    border: 2px solid var(--lime);
+    position: absolute;
+    top: 6px; left: 0;
+    z-index: 1;
+  }
+
+  .tl-week {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #2255CC;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tl-task {
+    font-size: 10.5px;
+    color: var(--text);
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--navy);
+    padding: 14px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 3px solid var(--lime);
+  }
+
+  .footer-left {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .footer-left a {
+    color: var(--lime);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--lime);
+  }
+
+  .footer-badge {
+    background: var(--lime);
+    color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="eyebrow">Brooks Running — Campaign Production Brief</div>
+        <div class="campaign-title">Let's Run<br><span class="lime">There.</span></div>
+        <div class="campaign-sub">#FunRunEdition</div>
+        <div class="tagline">A campaign that trades pace for joy, finish lines for food stops, and Strava times for shapes that make people smile — because running was always supposed to be fun.</div>
+      </div>
+      <div class="header-right">
+        <div class="candidate-name">Eunice Pak</div>
+        <div class="candidate-meta">
+          Candidate, Associate Content Producer<br>
+          Brooks Running, Seattle<br>
+          <a href="mailto:euniceapk8@gmail.com">euniceapk8@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stripe"></div>
+
+  <!-- INSIGHT -->
+  <div class="insight">
+    <div class="insight-label">Core Insight</div>
+    <div class="insight-divider"></div>
+    <div class="insight-text">Running culture is booming — and so is the intimidation that comes with it. Strava times, PR posts, and marathon finishes have quietly built a wall that tells beginners they are not ready yet. <strong>The Fun Run tears that wall down.</strong> Instead of chasing a pace, you chase a shape. Instead of crossing a finish line, you stop for tacos. The conversation shifts from performance to joy, from isolation to community, and from exhaustion to recovery. That is the Brooks version of running — and it always has been.</div>
+  </div>
+
+  <!-- STRATEGY -->
+  <div class="strategy">
+
+    <div class="s-col">
+      <div class="s-label">The Problem</div>
+      <h3>Running Has a Pace Gate</h3>
+      <p>As running culture grows, so does the pressure to perform. PR posts and Strava leaderboards signal that you need a certain speed, a certain distance, and a certain look before you belong. For millions of people, that signal keeps them on the sideline.</p>
+      <p>Brooks has always believed otherwise. This campaign makes that belief impossible to scroll past.</p>
+    </div>
+
+    <div class="s-col">
+      <div class="s-label">The Flip</div>
+      <h3>Run for the Shape. Stop for the Food.</h3>
+      <p>Pre-planned city routes form fun Strava shapes with food spots, coffee shops, and activities built into every stop. Every participant posts their shape through a Brooks-branded Strava filter, turning each run into earned media.</p>
+      <p>The focus shifts entirely from pace to experience. Nobody asks how fast you ran. They ask if you got the dumplings on mile 3.</p>
+    </div>
+
+    <div class="s-col">
+      <div class="s-label">The Community</div>
+      <h3>Pop-Ups Plus a Global Challenge</h3>
+      <p>Live pop-up events in Seattle, New York, Chicago, and LA with guided routes, local vendor partnerships, and after-care recovery stations at the finish. Every other city gets Brooks pre-planned routes to follow.</p>
+      <p>An online DIY competition invites runners everywhere to design their own routes, post their Strava shape with the Brooks filter, and compete for a free pair of Brooks — spreading the campaign into new communities organically.</p>
+    </div>
+
+  </div>
+
+  <!-- ACTIVATION CARDS -->
+  <div class="activation">
+    <div class="section-label">Four-Part Activation System</div>
+    <div class="act-grid">
+
+      <div class="act-card">
+        <div class="act-num">01</div>
+        <div class="act-title">The Pop-Up Fun Run</div>
+        <div class="act-role">Live Event, 4 Cities</div>
+        <div class="act-desc">Guided routes in Seattle, NYC, Chicago, and LA with food stops, activity stations, and local vendor partners built into every course. Each route forms a fun Strava shape. Brooks after-care at every finish: massage tables, recovery gear, and spa giveaways for select participants.</div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-num">02</div>
+        <div class="act-title">The Brooks Filter</div>
+        <div class="act-role">Earned Media Engine</div>
+        <div class="act-desc">Every Strava shape gets posted through a Brooks-branded filter, watermarking each image with the campaign identity. Every participant becomes a Brooks moment without it feeling like an ad. Available to anyone, anywhere — making every fun run post part of one connected campaign.</div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-num">03</div>
+        <div class="act-title">Pre-Planned Routes</div>
+        <div class="act-role">Nationwide Access</div>
+        <div class="act-desc">Brooks releases downloadable fun run routes for cities beyond the four pop-up locations — each with suggested stops, a fun Strava shape, and local flavor. Available through the Brooks Run Club app so anyone anywhere can join without a Brooks event nearby.</div>
+      </div>
+
+      <div class="act-card">
+        <div class="act-num">04</div>
+        <div class="act-title">The DIY Competition</div>
+        <div class="act-role">Online Challenge</div>
+        <div class="act-desc">An online competition inviting runners everywhere to design their own fun run routes, complete the run, and post their Strava shape using the Brooks filter. The most creative shape wins a free pair of Brooks — designed to drive filter usage and get Brooks into communities that have never engaged with the brand.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PRODUCTION BRIEF -->
+  <div class="production">
+    <div class="section-label">Production Brief</div>
+    <div class="prod-grid">
+
+      <div class="prod-col">
+        <div class="prod-title">Asset Deliverables</div>
+        <ul>
+          <li>Hero brand film (60s)</li>
+          <li>Paid cutdowns (:15, :30)</li>
+          <li>City route visual guides</li>
+          <li>Brooks filter design</li>
+          <li>Static social assets</li>
+          <li>Reels and story formats</li>
+          <li>OOH placements (4 cities)</li>
+          <li>Run Club app route assets</li>
+        </ul>
+      </div>
+
+      <div class="prod-col">
+        <div class="prod-title">Vendors and Partners</div>
+        <ul>
+          <li>Production company</li>
+          <li>Photographer and DP</li>
+          <li>Art director</li>
+          <li>Stylist and wardrobe</li>
+          <li>Hair and makeup</li>
+          <li>Digital tech</li>
+          <li>Retouch resource</li>
+          <li>Post and edit house</li>
+        </ul>
+      </div>
+
+      <div class="prod-col">
+        <div class="prod-title">Internal Partners</div>
+        <ul>
+          <li>Product marketing</li>
+          <li>Legal (NDAs, contracts)</li>
+          <li>Accounting and invoicing</li>
+          <li>Run Club team</li>
+          <li>Retail and events</li>
+          <li>Social and digital</li>
+          <li>PR and communications</li>
+        </ul>
+      </div>
+
+      <div class="prod-col">
+        <div class="prod-title">Budget Estimate</div>
+        <ul>
+          <li>Pre-production: 18%</li>
+          <li>Production: 40%</li>
+          <li>Post-production: 17%</li>
+          <li>Events and pop-ups: 15%</li>
+          <li>Media and OOH: 7%</li>
+          <li>Contingency: 3%</li>
+        </ul>
+      </div>
+
+      <div class="prod-col">
+        <div class="prod-title">Risk Flags</div>
+        <ul>
+          <li>Vendor paperwork and NDAs</li>
+          <li>City permit logistics</li>
+          <li>Local vendor contracts</li>
+          <li>Filter rights clearance</li>
+          <li>Weather for shoot days</li>
+          <li>Legal review on claims</li>
+          <li>Multi-city coordination</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="section-label">Production Timeline — 14 Weeks</div>
+    <div class="tl-track">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Wk 1–2</div>
+        <div class="tl-task">Brief kickoff, vendor RFPs, budget build, preproduction planning</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Wk 3–4</div>
+        <div class="tl-task">City route planning, local vendor and permit outreach, casting</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Wk 5–6</div>
+        <div class="tl-task">Hero film shoot, OOH photography, filter design and build</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Wk 7–9</div>
+        <div class="tl-task">Edit, retouch, legal review, stakeholder reviews, versioning</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Wk 10–11</div>
+        <div class="tl-task">Final delivery, asset trafficking, pop-up event production</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Wk 12–14</div>
+        <div class="tl-task">Campaign launch, pop-up events live, DIY competition goes live</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      Eunice Pak &nbsp;|&nbsp; <a href="mailto:euniceapk8@gmail.com">euniceapk8@gmail.com</a> &nbsp;|&nbsp; Associate Content Producer Candidate
+    </div>
+    <div class="footer-right">
+      <span class="footer-tag">#FunRunEdition</span>
+      <span class="footer-badge">Brooks Running</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
